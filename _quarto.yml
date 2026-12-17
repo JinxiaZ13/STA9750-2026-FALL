@@ -21,11 +21,12 @@ website:
         href: mp03.qmd
       - text: "MP#04"
         href: mp04.qmd
+      - text: "Individual Report"
+        href: individualReport.qmd
         
 format:
   html:
     theme: cosmo
-    toc: false
 
 editor:
   mode: source
