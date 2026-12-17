@@ -1,0 +1,339 @@
+---
+title: "Do High-Mobility Colleges Actually Pay Off? Evidence on 10-Year Post-Entry Earnings"
+author: "Jinxia Zou"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    theme: cosmo
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(scales)
+library(broom)
+library(knitr)
+
+na_vals <- c("PrivacySuppressed", "NULL", "NA", "NaN", "", ".")
+data_dir <- "data/final_project"
+dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
+options(timeout = max(600, getOption("timeout")))
+
+# Download a file from the URL only if it doesn't exist locally
+download_once <- function(url, dest) {
+  if (!file.exists(dest)) {
+    message("Downloading ", basename(dest), " ...")
+    download.file(url, dest, mode = "wb", quiet = TRUE)
+  }
+  dest
+}
+
+# Chetty tables
+oi_url <-  "https://opportunityinsights.org/wp-content/uploads/"
+mrc1_path  <- download_once(paste0(oi_url, "2018/03/mrc_table1.csv"),
+                            file.path(data_dir, "mrc_table1.csv"))
+mrc10_path <- download_once(paste0(oi_url, "2018/04/mrc_table10.csv"),
+                            file.path(data_dir, "mrc_table10.csv"))
+
+# College Scorecard dataset
+scorecard_path <- file.path(data_dir, "Most-Recent-Cohorts-Institution.csv")
+if (!file.exists(scorecard_path)) {
+  sc_base <- "https://ed-public-download.scorecard.network/downloads/"
+  sc_zips <- paste0(sc_base, c("Most-Recent-Cohorts-Institution_06102026.zip"))
+  zip_path <- tempfile(fileext = ".zip")
+  ok <- FALSE
+  for (u in sc_zips) {
+    ok <- tryCatch({
+      download.file(u, zip_path, mode = "wb", quiet = TRUE)
+      TRUE
+    }, error = function(e) FALSE, warning = function(w) FALSE)
+    if (ok) break
+  }
+  stopifnot("Scorecard download failed" = ok)
+  unzip(zip_path, files = "Most-Recent-Cohorts-Institution.csv", exdir = data_dir)
+}
+
+scorecard_raw   <- read_csv(scorecard_path, na = na_vals, show_col_types = FALSE)
+chetty_mobility <- read_csv(mrc1_path,      na = na_vals, show_col_types = FALSE)
+chetty_chars    <- read_csv(mrc10_path,     na = na_vals, show_col_types = FALSE)
+
+colnames(scorecard_raw)   <- tolower(colnames(scorecard_raw))
+colnames(chetty_mobility) <- tolower(colnames(chetty_mobility))
+colnames(chetty_chars)    <- tolower(colnames(chetty_chars))
+
+# Clean and link datasets
+scorecard_clean <- scorecard_raw %>%
+  filter(!is.na(opeid)) %>%
+  mutate(
+    super_opeid = as.character(as.integer(substr(as.character(opeid), 1, nchar(as.character(opeid)) - 2))),
+    adm_rate = suppressWarnings(as.numeric(adm_rate)),
+    npt4_pub = suppressWarnings(as.numeric(npt4_pub)),
+    npt4_priv = suppressWarnings(as.numeric(npt4_priv)),
+    grad_debt_mdn = suppressWarnings(as.numeric(grad_debt_mdn)),
+    c150_4 = suppressWarnings(as.numeric(c150_4)),
+    md_earn_wne_p10 = suppressWarnings(as.numeric(md_earn_wne_p10)),
+    net_cost_low_income = coalesce(npt4_pub, npt4_priv)
+  )
+
+mobility_clean <- chetty_mobility %>%
+  filter(!is.na(super_opeid)) %>%
+  mutate(super_opeid = as.character(as.integer(super_opeid)))
+
+test_merge <- inner_join(scorecard_clean, mobility_clean, by = "super_opeid")
+if (nrow(test_merge) < 500) {
+  scorecard_clean <- scorecard_clean %>%
+    mutate(super_opeid = as.character(as.integer(opeid)))
+}
+
+chars_clean <- chetty_chars %>%
+  filter(!is.na(super_opeid)) %>%
+  mutate(super_opeid = as.character(as.integer(super_opeid)))
+
+merged_data <- scorecard_clean %>%
+  inner_join(mobility_clean, by = "super_opeid") %>%
+  left_join(chars_clean, by = "super_opeid", suffix = c("", "_ipeds"))
+
+# Earnings tiers for sq5
+earnings_df <- merged_data %>%
+  filter(!is.na(mr_kq5_pq1), !is.na(md_earn_wne_p10)) %>%
+  mutate(
+    mobility_pct = percent_rank(mr_kq5_pq1),
+    mobility_tier = case_when(
+      mobility_pct <= 0.25 ~ "Low mobility\n(bottom 25%)",
+      mobility_pct >= 0.75 ~ "High mobility\n(top 25%)",
+      TRUE ~ "Middle 50%"
+    ),
+    mobility_tier = factor(mobility_tier, levels = c(
+      "Low mobility\n(bottom 25%)",
+      "Middle 50%",
+      "High mobility\n(top 25%)"
+    ))
+  )
+
+tier_summary <- earnings_df %>%
+  group_by(mobility_tier) %>%
+  summarise(
+    n = n(),
+    median_earn = median(md_earn_wne_p10, na.rm = TRUE),
+    mean_earn = mean(md_earn_wne_p10, na.rm = TRUE),
+    se = sd(md_earn_wne_p10, na.rm = TRUE) / sqrt(n),
+    ci_low = mean_earn - 1.96 * se,
+    ci_high = mean_earn + 1.96 * se,
+    .groups = "drop"
+  )
+```
+
+# 1. Specific Question & Motivation
+
+For many low-income students and their families, picking a college is one of the biggest financial decisions they will make. Unlike wealthier households that can easily cover tuition or fall back on family connections after graduation, students from the bottom income quintile often take on real debt and time costs to earn a degree. If a college does not lead to higher pay, that financial hit can last for years.
+
+To figure out which schools actually help students move up, researchers often point to Chetty et al.’s (2017) *Mobility Report Cards*. That study calculates each college’s historical mobility rate: the share of students who started in the bottom 20% of family income and reached the top 20% as adults. Because Chetty’s tax data cover students born between 1980 and 1982, prospective students today still face a practical question: do colleges with strong historical mobility records still lead to higher paychecks in the current job market?
+
+Our team’s overarching question (OQ) asks whether high-mobility colleges actually give low-income students better access, affordability, completion, and financial payoff. My teammates cover the inputs and pathways along the way: admissions selectivity (SQ1), low-income net price (SQ2), debt burden (SQ3), low-income enrollment trends (SQ4), and six-year graduation rates (SQ6).
+
+This individual report focuses on **Specific Question 5 (SQ5)**:
+
+> **Do low-income graduates of high-mobility colleges earn more than their peers at low-mobility colleges?**
+
+Answering SQ5 is what ties the group project together. Lower net prices, open access, and higher graduation rates all matter, but earnings ten years after entry test the actual payoff. By combining historical mobility rankings with more recent federal earnings data, and checking whether any gap holds up after controlling for cost, completion, and selectivity, this report tests whether high-mobility rankings remain a useful signal for students today.
+
+---
+
+# 2. Data & Methodology
+
+## Data Sources and Matching
+To test the link between historical mobility and recent post-college earnings, our team built an institution-level dataset joining three public sources through federal school IDs (`OPEID` and `super_opeid`):
+
+1. **Chetty et al. (2017) *Mobility Report Cards* (Tables 1 and 10):** Downloaded from Opportunity Insights, Table 1 provides baseline upward mobility rates (`mr_kq5_pq1`, the share of students moving from the bottom 20% to the top 20% of income) based on tax records for the 1980–1982 birth cohorts. Table 10 adds institutional background variables used to check school groupings.
+2. **U.S. Department of Education College Scorecard:** Provides recent outcomes based on federal financial aid records and tax data. The main outcome for SQ5 is `md_earn_wne_p10`, which tracks median annual earnings for working, non-enrolled former federal aid recipients ten years after they first entered school. Control variables include low-income net price for families earning $0–$30,000 per year (combining `npt4_pub` for public schools and `npt4_priv` for private schools), median graduate debt (`grad_debt_mdn`), six-year graduation rate (`c150_4`), and admission rate (`adm_rate`).
+3. **IPEDS (National Center for Education Statistics):** Used in our team’s validation steps to confirm active degree-granting campuses and check federal identifiers.
+
+Joining Scorecard to Chetty’s tables requires cleaning the IDs first. Scorecard uses an 8-digit `OPEID` that separates branch campuses, while Chetty groups some multi-campus systems under a `super_opeid`. To match them cleanly, I converted IDs to lowercase, turned suppression labels (`PrivacySuppressed`, `NULL`, `NA`, `NaN`, blanks, and periods) into `NA`, trimmed the 8-digit `OPEID` down to its 6-digit base campus code, and added a fallback check against direct integer matching in case trimming left too few matches.
+
+After inner-joining Scorecard with Chetty’s Table 1 and left-joining Table 10, the final sample contains **2,413 active campuses** (88.5% of Chetty’s original university systems). The remaining 11.5% mostly include schools that closed, merged into parent systems, changed federal reporting IDs, or fell below reporting thresholds.
+
+## Data Quality Check
+Before running models, I checked missingness across the 2,413 linked campuses. Knowing what is missing helps clarify which schools each part of the analysis actually represents:
+
+* **10-Year Median Earnings (`md_earn_wne_p10`):** **0.0% missing.** Every matched campus has valid earnings data. That complete coverage is a major advantage for SQ5 because the main tiered comparison does not lose schools to suppression or missing outcomes.
+* **Low-Income Net Cost (`net_cost_low_income`):** Well covered once public (`npt4_pub`) and private (`npt4_priv`) net price columns are merged with `coalesce()`.
+* **Six-Year Graduation Rate (`c150_4`):** **41.1% missing.** This happens largely because `c150_4` only covers four-year schools tracking first-time, full-time bachelor’s cohorts, which leaves out many two-year community colleges.
+* **Admission Rate (`adm_rate`):** **51.2% missing.** More than half of the matched campuses have no admission rate because open-enrollment schools (like community colleges and technical institutes) accept all qualified applicants rather than using selective admissions.
+
+These patterns shape how to read the two main results. The tiered comparison uses **all 2,413 campuses**, keeping community colleges and open-access schools in the picture. The OLS regression, however, drops rows missing cost, graduation rate, or admission rate, so it mainly reflects selective four-year institutions. Reading both together gives a fuller view.
+
+## Analytical Approach
+I used three steps to test whether mobility translates into higher earnings:
+
+1. **Distribution Check (EDA):** First, I used boxplots to inspect the full spread of 10-year median earnings inside each tier. College earnings are right-skewed, with a few specialized schools reporting very high pay, so checking the full interquartile range (IQR) shows whether an average gap holds broadly across schools or just comes from outliers.
+2. **Tiered Comparison with 95% Confidence Intervals (Primary Analysis):** I ranked the 2,413 campuses by `mr_kq5_pq1` using `percent_rank()` and split them into **Low mobility** (bottom 25%, `n = 604`), **Middle 50%** (`n = 1,205`), and **High mobility** (top 25%, `n = 604`). I then compared mean earnings across tiers using 95% confidence intervals (`mean ± 1.96 × SE`). Non-overlapping intervals point to a statistically significant difference.
+3. **OLS Regression (Robustness Check):** Because high-mobility schools could earn more simply because they cost more, graduate more students, or are harder to get into, I ran an Ordinary Least Squares (OLS) regression controlling for low-income net cost, six-year graduation rate, and admission rate.
+
+---
+
+# 3. Key Findings
+
+## High-Mobility Colleges Deliver a Clear Earnings Advantage
+The answer to SQ5 is yes. Across the 2,413 linked campuses, graduates from high-mobility colleges earn an average of **$58,242** ten years after entry, compared to **$51,555** at low-mobility colleges. That is a gap of **+$6,687 per year (+13.0%)**. Schools in the **Middle 50%** land in between at **$54,201**.
+
+```{r}
+#| label: tier-summary-table
+#| echo: true
+
+tier_summary %>%
+  mutate(
+    mobility_tier = gsub("\n", " ", as.character(mobility_tier)),
+    median_earn = dollar(round(median_earn, 0)),
+    mean_earn = dollar(round(mean_earn, 0)),
+    ci_range = paste0(dollar(round(ci_low, 0)), " – ", dollar(round(ci_high, 0)))
+  ) %>%
+  select(mobility_tier, n, median_earn, mean_earn, ci_range) %>%
+  kable(
+    col.names = c("Mobility Tier", "Colleges (n)", "Median Earnings", "Mean Earnings", "95% CI (Mean)"),
+    align = c("l", "r", "r", "r", "r")
+  )
+```
+
+Median earnings move in the same direction, rising from **$49,008** in the low-mobility tier to **$50,332** in the middle tier and **$52,326** in the high-mobility tier (+$3,318, or +6.8%). The gap is larger for means (+$6,687) than medians (+$3,318) because a group of high-earning universities pulls the upper tail of the high-mobility tier upward.
+
+```{r}
+#| label: earnings-boxplot
+#| echo: true
+
+ggplot(earnings_df, aes(x = mobility_tier, y = md_earn_wne_p10, fill = mobility_tier)) +
+  geom_boxplot(alpha = 0.85, outlier.alpha = 0.35, width = 0.5) +
+  scale_fill_manual(values = c("#cbd5e1", "#cbd5e1", "#165ba8")) +
+  scale_y_continuous(labels = dollar_format()) +
+  labs(
+    title = "Distribution of 10-Year Median Earnings by Mobility Tier",
+    subtitle = "Each box shows the middle 50% of colleges; dots represent outliers",
+    x = NULL,
+    y = "10-Year Median Earnings (USD)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold", size = 14, hjust = 0.5),
+    plot.subtitle = element_text(size = 11, color = "#4b5563", hjust = 0.5),
+    panel.grid.major.x = element_blank()
+  )
+```
+
+Individual campuses still overlap across all three tiers, so a high-mobility school does not beat every low-mobility school. Even so, the entire middle box (the 25th to 75th percentiles) shifts upward for the high-mobility tier, especially at the top end. That shows the earnings advantage is a broad pattern across campuses, not just a few extreme outliers.
+
+```{r}
+#| label: earnings-by-tier
+#| echo: true
+
+# Generate bar chart with 95% CI error bars
+p_earnings <- ggplot(tier_summary, aes(x = mobility_tier, y = mean_earn, fill = mobility_tier)) +
+  geom_col(width = 0.55) +
+  geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = 0.12, linewidth = 0.7, color = "#1f2937") +
+  geom_text(
+    aes(
+      y = ci_high,
+      label = paste0(dollar(round(mean_earn, 0)), "\n(n=", n, ")")
+    ),
+    vjust = -0.35, size = 4, fontface = "bold", color = "#1f2937"
+  ) +
+  scale_fill_manual(values = c("#94a3b8", "#9ca3af", "#165ba8")) +
+  scale_y_continuous(
+    labels = dollar_format(),
+    limits = c(0, max(tier_summary$ci_high) * 1.18),
+    expand = c(0, 0)
+  ) +
+  labs(
+    title = "Do high-mobility colleges lead to higher post-graduation earnings?",
+    subtitle = "Average 10-year post-entry earnings across 2,413 campuses (bars show 95% CI)",
+    x = NULL,
+    y = "10-Year Median Earnings (USD)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold", size = 13, hjust = 0.5, margin = margin(b = 6)),
+    plot.subtitle = element_text(size = 11, color = "#4b5563", hjust = 0.5, margin = margin(b = 14)),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(size = 11, face = "bold", color = "#1f2937")
+  )
+
+print(p_earnings)
+```
+
+Average 10-year median earnings climb across each tier, and the 95% confidence intervals do not overlap. The **low-mobility** interval runs from **$50,365 to $52,744**, the **middle** tier runs from **$53,375 to $55,027**, and the **high-mobility** tier runs from **$56,636 to $59,849**. That clear separation confirms the $6,687 gap between top and bottom tiers is statistically significant.
+
+## The Advantage Holds After Controlling for Cost, Completion, and Selectivity
+
+A fair question is whether high-mobility colleges simply earn more because they charge higher tuition, admit stronger students, or graduate more of them on time. To check that, I ran an OLS regression controlling for low-income net cost, six-year graduation rate, and admission rate.
+
+```{r}
+#| label: ols-robustness
+#| echo: true
+
+# Run multivariate regression controlling for cost, grad rate, and selectivity
+fit_earn <- lm(md_earn_wne_p10 ~ mr_kq5_pq1 + net_cost_low_income + c150_4 + adm_rate, data = earnings_df)
+tidy(fit_earn) %>%
+  mutate(
+    term = recode(term,
+      "(Intercept)" = "Intercept",
+      "mr_kq5_pq1" = "Mobility Rate (Top 20% from Bottom 20%)",
+      "net_cost_low_income" = "Low-Income Net Cost ($0–$30k)",
+      "c150_4" = "Six-Year Graduation Rate",
+      "adm_rate" = "Admission Rate (Selectivity)"
+    ),
+    estimate = dollar(round(estimate, 2)),
+    std.error = dollar(round(std.error, 2)),
+    statistic = round(statistic, 2),
+    p.value = ifelse(p.value < 0.001, "< 0.001", round(p.value, 3))
+  ) %>%
+  kable(
+    col.names = c("Variable", "Estimate", "Std. Error", "t-value", "p-value"),
+    align = c("l", "r", "r", "r", "r")
+  )
+```
+
+Every predictor in the model is statistically significant (`p < 0.001`), and each coefficient makes practical sense:
+
+* **Mobility Rate (`+$2,339.07`, SE = `$260.48`, t = `8.98`, p < 0.001):** Holding net cost, graduation rate, and selectivity constant, each **1-percentage-point increase** in a college’s mobility rate is linked to **+$2,339** higher 10-year median earnings.
+* **Admission Rate (`-$12,595.95`, SE = `$1,869.48`, t = `-6.74`, p < 0.001):** The negative sign is expected. Because `adm_rate` goes from `0` (most selective) to `1` (open admission), a higher admission rate means a school is less selective. Raising the admission rate by 10 percentage points (for example, from 40% to 50%) is linked to about **$1,260 lower** expected 10-year earnings. Even after accounting for this selectivity effect, mobility still carries a positive payoff.
+* **Six-Year Graduation Rate (`+$50,088.56`, SE = `$2,568.76`, t = `19.50`, p < 0.001):** Completion has the largest t-value in the model. A 10-percentage-point jump in the graduation rate corresponds to roughly **$5,009 higher** expected earnings, underscoring how much finishing the degree matters.
+* **Low-Income Net Cost (`+$0.15`, SE = `$0.04`, t = `3.64`, p < 0.001):** Although statistically significant, the dollar effect is small. Paying **$1,000 more** per year in net price corresponds to only about **$150** in predicted 10-year median earnings.
+
+Overall, higher earnings at high-mobility schools aren't just because they charge more, admit stronger cohorts, or graduate more students. Mobility itself still shows up in the data.
+
+# 4. Meaning & Limitations
+
+## What This Means for Students
+Putting SQ5 next to my teammates’ findings on SQ1 through SQ6 tells a consistent story. In our team’s net price analysis (SQ2), high-mobility and low-mobility colleges charged almost the exact same annual net price to low-income families (**$14,319 vs. $14,385**, `p = 0.91`). Paying roughly the same price while seeing **+$6,687 higher annual earnings** ten years later points to a stronger return on investment (ROI) without needing elite admissions. For low-income students choosing where to apply, mobility rankings remain a practical starting point, especially alongside graduation rates (SQ6) and debt levels (SQ3).
+
+In practice, students and counselors can use these findings as a simple screening step rather than a rigid ranking. A useful starting point is to look for colleges that sit in the upper mobility tier while also keeping net price manageable for households earning under $30,000. Once a shortlist is built, prospective students should dig one level deeper into school-specific metrics that institution-level averages cannot show: completion rates for Pell-eligible students, typical debt loads after graduation, and major-specific earnings for the fields they actually plan to study.
+
+This approach is especially important for students considering community colleges or regional public universities. Because many open-access campuses do not report selective admission rates, they are excluded from the OLS regression, yet they still make up a large share of the 2,413 schools in the tiered comparison and serve millions of low-income students every year. Evaluating them alongside transfer pathways and total degree completion gives a much more realistic picture of expected payoff than looking at tuition stickers or institutional prestige alone.
+
+Finally, for policymakers and higher education researchers, the stability of the earnings gap across tiers reinforces why outcome-based transparency matters. Publishing clear, accessible data on both historical mobility and more recent earnings helps families focus on schools with a demonstrated track record of helping low-income students move into higher-paying careers.
+
+## Key Limitations
+Three caveats matter when reading these results:
+
+* **Cohort Mismatch:** College Scorecard tracks **federal financial aid recipients** ten years after entry, rather than Chetty’s exact tax cohort (1980–1982 births measured around age 30). Students who did not receive federal aid and some transfer students are left out of the Scorecard earnings metric.
+* **No Major-Level Breakdown:** School-wide median earnings blend every program together. Pay varies sharply by major (such as engineering versus humanities), so these numbers reflect campus averages rather than what any single major will earn.
+* **Restricted Sample in the OLS Regression:** Because `adm_rate` (51.2% missing) and `c150_4` (41.1% missing) are not reported for most open-access and two-year schools, the regression only reflects four-year institutions with complete data rather than all 2,413 campuses in the tiered comparison.
+
+# 5. Conclusion
+
+Across **2,413 active U.S. campuses** with complete earnings data, high-mobility colleges show a statistically significant earnings premium of **+$6,687 per year (+13.0%)** over low-mobility peers (**$58,242 vs. $51,555**). The entire middle 50% of the earnings distribution shifts upward, and the advantage holds up after controlling for net cost, six-year graduation rates, and admissions selectivity (**+$2,339 per percentage point**, `p < 0.001`). Combined with our team’s finding that low-income families pay nearly the same net price at both types of schools, these results show that mobility rankings remain a useful signal of long-term pay. Students should still weigh their major, debt, and chance of finishing, but the data show that attending a high-mobility college tends to pay off over time.
+
+# References
+
+* Chetty, R., Friedman, J. N., Saez, E., Turner, N., & Yagan, D. (2017). *Mobility report cards: The role of colleges in intergenerational mobility* (NBER Working Paper No. 23618). National Bureau of Economic Research. [https://doi.org/10.3386/w23618](https://doi.org/10.3386/w23618)
+* Opportunity Insights. (n.d.). *Data library* [Mobility Report Cards, Tables 1 and 10]. [https://opportunityinsights.org/data/](https://opportunityinsights.org/data/)
+* U.S. Department of Education. (n.d.). *College Scorecard* [Most recent cohorts, institution-level data]. [https://collegescorecard.ed.gov/data/](https://collegescorecard.ed.gov/data/)
+
+::: {.callout-note title="AI Usage Statement" collapse="true"}
+Gemini was used to help troubleshoot. Additionally, it was used to provide background context and brainstorm ideas for the open-ended prompt. All non-code text and analytical interpretations were written without generative AI.
+:::

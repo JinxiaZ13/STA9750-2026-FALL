@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jinxia Zou">
+
+<title>Do High-Mobility Colleges Actually Pay Off? Evidence on 10-Year Post-Entry Earnings – STA 9750 Submission Material</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-6191c8c4c757b97205a8995aa6c30869.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">STA 9750 Submission Material</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./mp01.html"> 
+<span class="menu-text">MP#01</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./mp02.html"> 
+<span class="menu-text">MP#02</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./mp03.html"> 
+<span class="menu-text">MP#03</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./mp04.html"> 
+<span class="menu-text">MP#04</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./individual_report.html" aria-current="page"> 
+<span class="menu-text">Individual Report</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#specific-question-motivation" id="toc-specific-question-motivation" class="nav-link active" data-scroll-target="#specific-question-motivation">1. Specific Question &amp; Motivation</a></li>
+  <li><a href="#data-methodology" id="toc-data-methodology" class="nav-link" data-scroll-target="#data-methodology">2. Data &amp; Methodology</a>
+  <ul class="collapse">
+  <li><a href="#data-sources-and-matching" id="toc-data-sources-and-matching" class="nav-link" data-scroll-target="#data-sources-and-matching">Data Sources and Matching</a></li>
+  <li><a href="#data-quality-check" id="toc-data-quality-check" class="nav-link" data-scroll-target="#data-quality-check">Data Quality Check</a></li>
+  <li><a href="#analytical-approach" id="toc-analytical-approach" class="nav-link" data-scroll-target="#analytical-approach">Analytical Approach</a></li>
+  </ul></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">3. Key Findings</a>
+  <ul class="collapse">
+  <li><a href="#high-mobility-colleges-deliver-a-clear-earnings-advantage" id="toc-high-mobility-colleges-deliver-a-clear-earnings-advantage" class="nav-link" data-scroll-target="#high-mobility-colleges-deliver-a-clear-earnings-advantage">High-Mobility Colleges Deliver a Clear Earnings Advantage</a></li>
+  <li><a href="#the-advantage-holds-after-controlling-for-cost-completion-and-selectivity" id="toc-the-advantage-holds-after-controlling-for-cost-completion-and-selectivity" class="nav-link" data-scroll-target="#the-advantage-holds-after-controlling-for-cost-completion-and-selectivity">The Advantage Holds After Controlling for Cost, Completion, and Selectivity</a></li>
+  </ul></li>
+  <li><a href="#meaning-limitations" id="toc-meaning-limitations" class="nav-link" data-scroll-target="#meaning-limitations">4. Meaning &amp; Limitations</a>
+  <ul class="collapse">
+  <li><a href="#what-this-means-for-students" id="toc-what-this-means-for-students" class="nav-link" data-scroll-target="#what-this-means-for-students">What This Means for Students</a></li>
+  <li><a href="#key-limitations" id="toc-key-limitations" class="nav-link" data-scroll-target="#key-limitations">Key Limitations</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">5. Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Do High-Mobility Colleges Actually Pay Off? Evidence on 10-Year Post-Entry Earnings</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jinxia Zou </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="specific-question-motivation" class="level1">
+<h1>1. Specific Question &amp; Motivation</h1>
+<p>For many low-income students and their families, picking a college is one of the biggest financial decisions they will make. Unlike wealthier households that can easily cover tuition or fall back on family connections after graduation, students from the bottom income quintile often take on real debt and time costs to earn a degree. If a college does not lead to higher pay, that financial hit can last for years.</p>
+<p>To figure out which schools actually help students move up, researchers often point to Chetty et al.’s (2017) <em>Mobility Report Cards</em>. That study calculates each college’s historical mobility rate: the share of students who started in the bottom 20% of family income and reached the top 20% as adults. Because Chetty’s tax data cover students born between 1980 and 1982, prospective students today still face a practical question: do colleges with strong historical mobility records still lead to higher paychecks in the current job market?</p>
+<p>Our team’s overarching question (OQ) asks whether high-mobility colleges actually give low-income students better access, affordability, completion, and financial payoff. My teammates cover the inputs and pathways along the way: admissions selectivity (SQ1), low-income net price (SQ2), debt burden (SQ3), low-income enrollment trends (SQ4), and six-year graduation rates (SQ6).</p>
+<p>This individual report focuses on <strong>Specific Question 5 (SQ5)</strong>:</p>
+<blockquote class="blockquote">
+<p><strong>Do low-income graduates of high-mobility colleges earn more than their peers at low-mobility colleges?</strong></p>
+</blockquote>
+<p>Answering SQ5 is what ties the group project together. Lower net prices, open access, and higher graduation rates all matter, but earnings ten years after entry test the actual payoff. By combining historical mobility rankings with more recent federal earnings data, and checking whether any gap holds up after controlling for cost, completion, and selectivity, this report tests whether high-mobility rankings remain a useful signal for students today.</p>
+<hr>
+</section>
+<section id="data-methodology" class="level1">
+<h1>2. Data &amp; Methodology</h1>
+<section id="data-sources-and-matching" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources-and-matching">Data Sources and Matching</h2>
+<p>To test the link between historical mobility and recent post-college earnings, our team built an institution-level dataset joining three public sources through federal school IDs (<code>OPEID</code> and <code>super_opeid</code>):</p>
+<ol type="1">
+<li><strong>Chetty et al.&nbsp;(2017) <em>Mobility Report Cards</em> (Tables 1 and 10):</strong> Downloaded from Opportunity Insights, Table 1 provides baseline upward mobility rates (<code>mr_kq5_pq1</code>, the share of students moving from the bottom 20% to the top 20% of income) based on tax records for the 1980–1982 birth cohorts. Table 10 adds institutional background variables used to check school groupings.</li>
+<li><strong>U.S. Department of Education College Scorecard:</strong> Provides recent outcomes based on federal financial aid records and tax data. The main outcome for SQ5 is <code>md_earn_wne_p10</code>, which tracks median annual earnings for working, non-enrolled former federal aid recipients ten years after they first entered school. Control variables include low-income net price for families earning $0–$30,000 per year (combining <code>npt4_pub</code> for public schools and <code>npt4_priv</code> for private schools), median graduate debt (<code>grad_debt_mdn</code>), six-year graduation rate (<code>c150_4</code>), and admission rate (<code>adm_rate</code>).</li>
+<li><strong>IPEDS (National Center for Education Statistics):</strong> Used in our team’s validation steps to confirm active degree-granting campuses and check federal identifiers.</li>
+</ol>
+<p>Joining Scorecard to Chetty’s tables requires cleaning the IDs first. Scorecard uses an 8-digit <code>OPEID</code> that separates branch campuses, while Chetty groups some multi-campus systems under a <code>super_opeid</code>. To match them cleanly, I converted IDs to lowercase, turned suppression labels (<code>PrivacySuppressed</code>, <code>NULL</code>, <code>NA</code>, <code>NaN</code>, blanks, and periods) into <code>NA</code>, trimmed the 8-digit <code>OPEID</code> down to its 6-digit base campus code, and added a fallback check against direct integer matching in case trimming left too few matches.</p>
+<p>After inner-joining Scorecard with Chetty’s Table 1 and left-joining Table 10, the final sample contains <strong>2,413 active campuses</strong> (88.5% of Chetty’s original university systems). The remaining 11.5% mostly include schools that closed, merged into parent systems, changed federal reporting IDs, or fell below reporting thresholds.</p>
+</section>
+<section id="data-quality-check" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality-check">Data Quality Check</h2>
+<p>Before running models, I checked missingness across the 2,413 linked campuses. Knowing what is missing helps clarify which schools each part of the analysis actually represents:</p>
+<ul>
+<li><strong>10-Year Median Earnings (<code>md_earn_wne_p10</code>):</strong> <strong>0.0% missing.</strong> Every matched campus has valid earnings data. That complete coverage is a major advantage for SQ5 because the main tiered comparison does not lose schools to suppression or missing outcomes.</li>
+<li><strong>Low-Income Net Cost (<code>net_cost_low_income</code>):</strong> Well covered once public (<code>npt4_pub</code>) and private (<code>npt4_priv</code>) net price columns are merged with <code>coalesce()</code>.</li>
+<li><strong>Six-Year Graduation Rate (<code>c150_4</code>):</strong> <strong>41.1% missing.</strong> This happens largely because <code>c150_4</code> only covers four-year schools tracking first-time, full-time bachelor’s cohorts, which leaves out many two-year community colleges.</li>
+<li><strong>Admission Rate (<code>adm_rate</code>):</strong> <strong>51.2% missing.</strong> More than half of the matched campuses have no admission rate because open-enrollment schools (like community colleges and technical institutes) accept all qualified applicants rather than using selective admissions.</li>
+</ul>
+<p>These patterns shape how to read the two main results. The tiered comparison uses <strong>all 2,413 campuses</strong>, keeping community colleges and open-access schools in the picture. The OLS regression, however, drops rows missing cost, graduation rate, or admission rate, so it mainly reflects selective four-year institutions. Reading both together gives a fuller view.</p>
+</section>
+<section id="analytical-approach" class="level2">
+<h2 class="anchored" data-anchor-id="analytical-approach">Analytical Approach</h2>
+<p>I used three steps to test whether mobility translates into higher earnings:</p>
+<ol type="1">
+<li><strong>Distribution Check (EDA):</strong> First, I used boxplots to inspect the full spread of 10-year median earnings inside each tier. College earnings are right-skewed, with a few specialized schools reporting very high pay, so checking the full interquartile range (IQR) shows whether an average gap holds broadly across schools or just comes from outliers.</li>
+<li><strong>Tiered Comparison with 95% Confidence Intervals (Primary Analysis):</strong> I ranked the 2,413 campuses by <code>mr_kq5_pq1</code> using <code>percent_rank()</code> and split them into <strong>Low mobility</strong> (bottom 25%, <code>n = 604</code>), <strong>Middle 50%</strong> (<code>n = 1,205</code>), and <strong>High mobility</strong> (top 25%, <code>n = 604</code>). I then compared mean earnings across tiers using 95% confidence intervals (<code>mean ± 1.96 × SE</code>). Non-overlapping intervals point to a statistically significant difference.</li>
+<li><strong>OLS Regression (Robustness Check):</strong> Because high-mobility schools could earn more simply because they cost more, graduate more students, or are harder to get into, I ran an Ordinary Least Squares (OLS) regression controlling for low-income net cost, six-year graduation rate, and admission rate.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="key-findings" class="level1">
+<h1>3. Key Findings</h1>
+<section id="high-mobility-colleges-deliver-a-clear-earnings-advantage" class="level2">
+<h2 class="anchored" data-anchor-id="high-mobility-colleges-deliver-a-clear-earnings-advantage">High-Mobility Colleges Deliver a Clear Earnings Advantage</h2>
+<p>The answer to SQ5 is yes. Across the 2,413 linked campuses, graduates from high-mobility colleges earn an average of <strong>$58,242</strong> ten years after entry, compared to <strong>$51,555</strong> at low-mobility colleges. That is a gap of <strong>+$6,687 per year (+13.0%)</strong>. Schools in the <strong>Middle 50%</strong> land in between at <strong>$54,201</strong>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tier_summary <span class="sc">%&gt;%</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">mobility_tier =</span> <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>, <span class="st">" "</span>, <span class="fu">as.character</span>(mobility_tier)),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_earn =</span> <span class="fu">dollar</span>(<span class="fu">round</span>(median_earn, <span class="dv">0</span>)),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_earn =</span> <span class="fu">dollar</span>(<span class="fu">round</span>(mean_earn, <span class="dv">0</span>)),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_range =</span> <span class="fu">paste0</span>(<span class="fu">dollar</span>(<span class="fu">round</span>(ci_low, <span class="dv">0</span>)), <span class="st">" – "</span>, <span class="fu">dollar</span>(<span class="fu">round</span>(ci_high, <span class="dv">0</span>)))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(mobility_tier, n, median_earn, mean_earn, ci_range) <span class="sc">%&gt;%</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Mobility Tier"</span>, <span class="st">"Colleges (n)"</span>, <span class="st">"Median Earnings"</span>, <span class="st">"Mean Earnings"</span>, <span class="st">"95% CI (Mean)"</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 16%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mobility Tier</th>
+<th style="text-align: right;">Colleges (n)</th>
+<th style="text-align: right;">Median Earnings</th>
+<th style="text-align: right;">Mean Earnings</th>
+<th style="text-align: right;">95% CI (Mean)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Low mobility (bottom 25%)</td>
+<td style="text-align: right;">604</td>
+<td style="text-align: right;">$49,008</td>
+<td style="text-align: right;">$51,555</td>
+<td style="text-align: right;">$50,365 – $52,744</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Middle 50%</td>
+<td style="text-align: right;">1205</td>
+<td style="text-align: right;">$50,332</td>
+<td style="text-align: right;">$54,201</td>
+<td style="text-align: right;">$53,375 – $55,027</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">High mobility (top 25%)</td>
+<td style="text-align: right;">604</td>
+<td style="text-align: right;">$52,326</td>
+<td style="text-align: right;">$58,242</td>
+<td style="text-align: right;">$56,636 – $59,849</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Median earnings move in the same direction, rising from <strong>$49,008</strong> in the low-mobility tier to <strong>$50,332</strong> in the middle tier and <strong>$52,326</strong> in the high-mobility tier (+$3,318, or +6.8%). The gap is larger for means (+$6,687) than medians (+$3,318) because a group of high-earning universities pulls the upper tail of the high-mobility tier upward.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(earnings_df, <span class="fu">aes</span>(<span class="at">x =</span> mobility_tier, <span class="at">y =</span> md_earn_wne_p10, <span class="at">fill =</span> mobility_tier)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.85</span>, <span class="at">outlier.alpha =</span> <span class="fl">0.35</span>, <span class="at">width =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#cbd5e1"</span>, <span class="st">"#cbd5e1"</span>, <span class="st">"#165ba8"</span>)) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">dollar_format</span>()) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Distribution of 10-Year Median Earnings by Mobility Tier"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each box shows the middle 50% of colleges; dots represent outliers"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"10-Year Median Earnings (USD)"</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">14</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"#4b5563"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>()</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="individual_report_files/figure-html/earnings-boxplot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Individual campuses still overlap across all three tiers, so a high-mobility school does not beat every low-mobility school. Even so, the entire middle box (the 25th to 75th percentiles) shifts upward for the high-mobility tier, especially at the top end. That shows the earnings advantage is a broad pattern across campuses, not just a few extreme outliers.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate bar chart with 95% CI error bars</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p_earnings <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(tier_summary, <span class="fu">aes</span>(<span class="at">x =</span> mobility_tier, <span class="at">y =</span> mean_earn, <span class="at">fill =</span> mobility_tier)) <span class="sc">+</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> ci_low, <span class="at">ymax =</span> ci_high), <span class="at">width =</span> <span class="fl">0.12</span>, <span class="at">linewidth =</span> <span class="fl">0.7</span>, <span class="at">color =</span> <span class="st">"#1f2937"</span>) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> ci_high,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">label =</span> <span class="fu">paste0</span>(<span class="fu">dollar</span>(<span class="fu">round</span>(mean_earn, <span class="dv">0</span>)), <span class="st">"</span><span class="sc">\n</span><span class="st">(n="</span>, n, <span class="st">")"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.35</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">color =</span> <span class="st">"#1f2937"</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#94a3b8"</span>, <span class="st">"#9ca3af"</span>, <span class="st">"#165ba8"</span>)) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">dollar_format</span>(),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(tier_summary<span class="sc">$</span>ci_high) <span class="sc">*</span> <span class="fl">1.18</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Do high-mobility colleges lead to higher post-graduation earnings?"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Average 10-year post-entry earnings across 2,413 campuses (bars show 95% CI)"</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"10-Year Median Earnings (USD)"</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">13</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">b =</span> <span class="dv">6</span>)),</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">color =</span> <span class="st">"#4b5563"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">b =</span> <span class="dv">14</span>)),</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">11</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">color =</span> <span class="st">"#1f2937"</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(p_earnings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="individual_report_files/figure-html/earnings-by-tier-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Average 10-year median earnings climb across each tier, and the 95% confidence intervals do not overlap. The <strong>low-mobility</strong> interval runs from <strong>$50,365 to $52,744</strong>, the <strong>middle</strong> tier runs from <strong>$53,375 to $55,027</strong>, and the <strong>high-mobility</strong> tier runs from <strong>$56,636 to $59,849</strong>. That clear separation confirms the $6,687 gap between top and bottom tiers is statistically significant.</p>
+</section>
+<section id="the-advantage-holds-after-controlling-for-cost-completion-and-selectivity" class="level2">
+<h2 class="anchored" data-anchor-id="the-advantage-holds-after-controlling-for-cost-completion-and-selectivity">The Advantage Holds After Controlling for Cost, Completion, and Selectivity</h2>
+<p>A fair question is whether high-mobility colleges simply earn more because they charge higher tuition, admit stronger students, or graduate more of them on time. To check that, I ran an OLS regression controlling for low-income net cost, six-year graduation rate, and admission rate.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run multivariate regression controlling for cost, grad rate, and selectivity</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fit_earn <span class="ot">&lt;-</span> <span class="fu">lm</span>(md_earn_wne_p10 <span class="sc">~</span> mr_kq5_pq1 <span class="sc">+</span> net_cost_low_income <span class="sc">+</span> c150_4 <span class="sc">+</span> adm_rate, <span class="at">data =</span> earnings_df)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_earn) <span class="sc">%&gt;%</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">recode</span>(term,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"(Intercept)"</span> <span class="ot">=</span> <span class="st">"Intercept"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"mr_kq5_pq1"</span> <span class="ot">=</span> <span class="st">"Mobility Rate (Top 20% from Bottom 20%)"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"net_cost_low_income"</span> <span class="ot">=</span> <span class="st">"Low-Income Net Cost ($0–$30k)"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"c150_4"</span> <span class="ot">=</span> <span class="st">"Six-Year Graduation Rate"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"adm_rate"</span> <span class="ot">=</span> <span class="st">"Admission Rate (Selectivity)"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">dollar</span>(<span class="fu">round</span>(estimate, <span class="dv">2</span>)),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">std.error =</span> <span class="fu">dollar</span>(<span class="fu">round</span>(std.error, <span class="dv">2</span>)),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="fu">round</span>(statistic, <span class="dv">2</span>),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">p.value =</span> <span class="fu">ifelse</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt; 0.001"</span>, <span class="fu">round</span>(p.value, <span class="dv">3</span>))</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Variable"</span>, <span class="st">"Estimate"</span>, <span class="st">"Std. Error"</span>, <span class="st">"t-value"</span>, <span class="st">"p-value"</span>),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>, <span class="st">"r"</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Estimate</th>
+<th style="text-align: right;">Std. Error</th>
+<th style="text-align: right;">t-value</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Intercept</td>
+<td style="text-align: right;">$36,232.47</td>
+<td style="text-align: right;">$2,650.95</td>
+<td style="text-align: right;">13.67</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mobility Rate (Top 20% from Bottom 20%)</td>
+<td style="text-align: right;">$2,339.07</td>
+<td style="text-align: right;">$260.48</td>
+<td style="text-align: right;">8.98</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Low-Income Net Cost ($0–$30k)</td>
+<td style="text-align: right;">$0.15</td>
+<td style="text-align: right;">$0.04</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Six-Year Graduation Rate</td>
+<td style="text-align: right;">$50,088.56</td>
+<td style="text-align: right;">$2,568.76</td>
+<td style="text-align: right;">19.50</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Admission Rate (Selectivity)</td>
+<td style="text-align: right;">-$12,595.95</td>
+<td style="text-align: right;">$1,869.48</td>
+<td style="text-align: right;">-6.74</td>
+<td style="text-align: right;">&lt; 0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Every predictor in the model is statistically significant (<code>p &lt; 0.001</code>), and each coefficient makes practical sense:</p>
+<ul>
+<li><strong>Mobility Rate (<code>+$2,339.07</code>, SE = <code>$260.48</code>, t = <code>8.98</code>, p &lt; 0.001):</strong> Holding net cost, graduation rate, and selectivity constant, each <strong>1-percentage-point increase</strong> in a college’s mobility rate is linked to <strong>+$2,339</strong> higher 10-year median earnings.</li>
+<li><strong>Admission Rate (<code>-$12,595.95</code>, SE = <code>$1,869.48</code>, t = <code>-6.74</code>, p &lt; 0.001):</strong> The negative sign is expected. Because <code>adm_rate</code> goes from <code>0</code> (most selective) to <code>1</code> (open admission), a higher admission rate means a school is less selective. Raising the admission rate by 10 percentage points (for example, from 40% to 50%) is linked to about <strong>$1,260 lower</strong> expected 10-year earnings. Even after accounting for this selectivity effect, mobility still carries a positive payoff.</li>
+<li><strong>Six-Year Graduation Rate (<code>+$50,088.56</code>, SE = <code>$2,568.76</code>, t = <code>19.50</code>, p &lt; 0.001):</strong> Completion has the largest t-value in the model. A 10-percentage-point jump in the graduation rate corresponds to roughly <strong>$5,009 higher</strong> expected earnings, underscoring how much finishing the degree matters.</li>
+<li><strong>Low-Income Net Cost (<code>+$0.15</code>, SE = <code>$0.04</code>, t = <code>3.64</code>, p &lt; 0.001):</strong> Although statistically significant, the dollar effect is small. Paying <strong>$1,000 more</strong> per year in net price corresponds to only about <strong>$150</strong> in predicted 10-year median earnings.</li>
+</ul>
+<p>Overall, higher earnings at high-mobility schools aren’t just because they charge more, admit stronger cohorts, or graduate more students. Mobility itself still shows up in the data.</p>
+</section>
+</section>
+<section id="meaning-limitations" class="level1">
+<h1>4. Meaning &amp; Limitations</h1>
+<section id="what-this-means-for-students" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-means-for-students">What This Means for Students</h2>
+<p>Putting SQ5 next to my teammates’ findings on SQ1 through SQ6 tells a consistent story. In our team’s net price analysis (SQ2), high-mobility and low-mobility colleges charged almost the exact same annual net price to low-income families (<strong>$14,319 vs.&nbsp;$14,385</strong>, <code>p = 0.91</code>). Paying roughly the same price while seeing <strong>+$6,687 higher annual earnings</strong> ten years later points to a stronger return on investment (ROI) without needing elite admissions. For low-income students choosing where to apply, mobility rankings remain a practical starting point, especially alongside graduation rates (SQ6) and debt levels (SQ3).</p>
+<p>In practice, students and counselors can use these findings as a simple screening step rather than a rigid ranking. A useful starting point is to look for colleges that sit in the upper mobility tier while also keeping net price manageable for households earning under $30,000. Once a shortlist is built, prospective students should dig one level deeper into school-specific metrics that institution-level averages cannot show: completion rates for Pell-eligible students, typical debt loads after graduation, and major-specific earnings for the fields they actually plan to study.</p>
+<p>This approach is especially important for students considering community colleges or regional public universities. Because many open-access campuses do not report selective admission rates, they are excluded from the OLS regression, yet they still make up a large share of the 2,413 schools in the tiered comparison and serve millions of low-income students every year. Evaluating them alongside transfer pathways and total degree completion gives a much more realistic picture of expected payoff than looking at tuition stickers or institutional prestige alone.</p>
+<p>Finally, for policymakers and higher education researchers, the stability of the earnings gap across tiers reinforces why outcome-based transparency matters. Publishing clear, accessible data on both historical mobility and more recent earnings helps families focus on schools with a demonstrated track record of helping low-income students move into higher-paying careers.</p>
+</section>
+<section id="key-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="key-limitations">Key Limitations</h2>
+<p>Three caveats matter when reading these results:</p>
+<ul>
+<li><strong>Cohort Mismatch:</strong> College Scorecard tracks <strong>federal financial aid recipients</strong> ten years after entry, rather than Chetty’s exact tax cohort (1980–1982 births measured around age 30). Students who did not receive federal aid and some transfer students are left out of the Scorecard earnings metric.</li>
+<li><strong>No Major-Level Breakdown:</strong> School-wide median earnings blend every program together. Pay varies sharply by major (such as engineering versus humanities), so these numbers reflect campus averages rather than what any single major will earn.</li>
+<li><strong>Restricted Sample in the OLS Regression:</strong> Because <code>adm_rate</code> (51.2% missing) and <code>c150_4</code> (41.1% missing) are not reported for most open-access and two-year schools, the regression only reflects four-year institutions with complete data rather than all 2,413 campuses in the tiered comparison.</li>
+</ul>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>5. Conclusion</h1>
+<p>Across <strong>2,413 active U.S. campuses</strong> with complete earnings data, high-mobility colleges show a statistically significant earnings premium of <strong>+$6,687 per year (+13.0%)</strong> over low-mobility peers (<strong>$58,242 vs.&nbsp;$51,555</strong>). The entire middle 50% of the earnings distribution shifts upward, and the advantage holds up after controlling for net cost, six-year graduation rates, and admissions selectivity (<strong>+$2,339 per percentage point</strong>, <code>p &lt; 0.001</code>). Combined with our team’s finding that low-income families pay nearly the same net price at both types of schools, these results show that mobility rankings remain a useful signal of long-term pay. Students should still weigh their major, debt, and chance of finishing, but the data show that attending a high-mobility college tends to pay off over time.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<ul>
+<li>Chetty, R., Friedman, J. N., Saez, E., Turner, N., &amp; Yagan, D. (2017). <em>Mobility report cards: The role of colleges in intergenerational mobility</em> (NBER Working Paper No.&nbsp;23618). National Bureau of Economic Research. <a href="https://doi.org/10.3386/w23618">https://doi.org/10.3386/w23618</a></li>
+<li>Opportunity Insights. (n.d.). <em>Data library</em> [Mobility Report Cards, Tables 1 and 10]. <a href="https://opportunityinsights.org/data/">https://opportunityinsights.org/data/</a></li>
+<li>U.S. Department of Education. (n.d.). <em>College Scorecard</em> [Most recent cohorts, institution-level data]. <a href="https://collegescorecard.ed.gov/data/">https://collegescorecard.ed.gov/data/</a></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="AI Usage Statement">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>AI Usage Statement
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Gemini was used to help troubleshoot. Additionally, it was used to provide background context and brainstorm ideas for the open-ended prompt. All non-code text and analytical interpretations were written without generative AI.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/JinxiaZ13\.github\.io\/STA9750-2026-FALL\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

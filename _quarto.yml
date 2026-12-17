@@ -22,7 +22,7 @@ website:
       - text: "MP#04"
         href: mp04.qmd
       - text: "Individual Report"
-        href: individualReport.qmd
+        href: individual_report.qmd
         
 format:
   html:
